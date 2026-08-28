@@ -5,7 +5,7 @@
 # 1 issue = 1 worktree = 1 space という運用に噛み合わせるためのプラグイン。
 #
 # ローカル開発: herdr plugin link /path/to/herdr-gh-issue-label
-# 将来の導入:   herdr plugin install polidog/herdr-gh-issue-label
+# 導入:         herdr plugin install polidog/herdr-gh-issue-label
 # 解除:         herdr plugin unlink polidog.gh-issue-label
 # ログ:         herdr plugin log list --plugin polidog.gh-issue-label
 

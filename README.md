@@ -50,11 +50,13 @@ herdr plugin list                     # polidog.gh-issue-label が出れば OK
 herdr plugin unlink polidog.gh-issue-label
 ```
 
-### GitHub から入れる（将来）
+### GitHub から入れる
 
 ```bash
 herdr plugin install polidog/herdr-gh-issue-label
 ```
+
+Herdr の[マーケットプレイス](https://herdr.dev/docs/plugins/)（GitHub topic `herdr-plugin` の自動 index）からも見つかる。
 
 ## サイドバーに出す（token モードの場合・**必須の手順**）
 
