@@ -1,0 +1,46 @@
+# herdr plugin: gh-issue-label
+#
+# 作業中のブランチに対応する GitHub issue の番号とタイトルを、
+# Herdr のスペース（workspace）に表示する。
+# 1 issue = 1 worktree = 1 space という運用に噛み合わせるためのプラグイン。
+#
+# ローカル開発: herdr plugin link /path/to/herdr-gh-issue-label
+# 将来の導入:   herdr plugin install polidog/herdr-gh-issue-label
+# 解除:         herdr plugin unlink polidog.gh-issue-label
+# ログ:         herdr plugin log list --plugin polidog.gh-issue-label
+
+id = "polidog.gh-issue-label"
+name = "GitHub Issue Label"
+version = "0.1.0"
+# サイドバーの行設定（rows）と report-metadata のトークンは Herdr 0.7.4 から。
+min_herdr_version = "0.7.4"
+description = "ブランチに対応する GitHub issue の番号とタイトルをスペースに表示する。"
+platforms = ["macos", "linux"]
+
+# command は argv 配列（シェルを介さない）。cwd はプラグインルート。
+# https://herdr.dev/docs/plugins/
+
+# worktree（= 新しいスペース）が作られた直後に自動でラベルを貼る。
+[[events]]
+on = "worktree.created"
+command = ["bash", "bin/label.sh", "event-worktree-created"]
+
+# ブランチ切り替えへの追従。config.toml の follow_branch = true で有効化（既定 off）。
+# 無効時はスクリプト先頭で即 exit 0 するので、フォーカスのたびの負荷はほぼゼロ。
+[[events]]
+on = "pane.focused"
+command = ["bash", "bin/label.sh", "event-pane-focused"]
+
+[[actions]]
+id = "label"
+title = "Issue ラベルを貼り直す"
+description = "現在のスペースのブランチから issue を解決し、ラベルを更新する。"
+contexts = ["workspace", "pane", "global"]
+command = ["bash", "bin/label.sh", "label"]
+
+[[actions]]
+id = "clear"
+title = "Issue ラベルを消す"
+description = "現在のスペースに貼った issue ラベルを取り消す。"
+contexts = ["workspace", "pane", "global"]
+command = ["bash", "bin/label.sh", "clear"]

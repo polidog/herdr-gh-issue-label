@@ -1,0 +1,26 @@
+# gh-issue-label の設定例。
+# このファイルを $(herdr plugin config-dir polidog.gh-issue-label)/config.toml に置く。
+# すべて任意。書かなかったキーは既定値が使われる。
+
+# 表示方法。
+#   "token"  … workspace report-metadata のトークンとして出す（既定）。
+#               サイドバーの行設定に $issue を足すと表示される。ブランチ名表示を潰さない。
+#   "rename" … スペース名そのものを書き換える。clear で元の名前に戻す。
+mode = "token"
+
+# token モードでのトークン名。config.toml の rows には "$<この名前>" と書く。
+token_name = "issue"
+
+# タイトルを切り詰める表示幅（半角換算。日本語は 1 文字 2 幅として数える）。
+max_title_len = 40
+
+# ラベルの書式。{number} と {title} が置き換わる。
+label_format = "#{number} {title}"
+
+# ペインのフォーカス切り替え（pane.focused）でもラベルを追従させるか。
+# 既定 false。true にしても、前回と同じブランチなら何もせず、
+# issue タイトルは cache_ttl_sec のあいだキャッシュから読むので gh は叩かない。
+follow_branch = false
+
+# issue タイトルのキャッシュ有効期間（秒）。
+cache_ttl_sec = 900
