@@ -1,5 +1,8 @@
 # herdr-gh-issue-label
 
+> [!IMPORTANT]
+> このプラグインは [ptyhard/skills の herdr-plugins/gh-issue-label](https://github.com/ptyhard/skills/tree/main/herdr-plugins/gh-issue-label) に移った（plugin id も `ptyhard.gh-issue-label` に変わった）。このリポジトリはアーカイブ済みで、今後は更新しない。
+
 作業中のブランチに対応する GitHub issue の**番号とタイトル**を、[Herdr](https://herdr.dev) のスペース（workspace）に表示するプラグイン。
 
 `1 issue = 1 worktree = 1 space` という運用のとき、サイドバーを見ただけで「このスペースは何の issue を触っているのか」が分かる。
